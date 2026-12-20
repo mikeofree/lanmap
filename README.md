@@ -52,21 +52,42 @@ sudo ./lanmap.py --top-traffic eth0 --seconds 60
 Run `./lanmap.py --help` for the full flag list; every menu item has a CLI equivalent.
 
 ## Dependencies
-
-`check_deps()` runs automatically at startup. It separates tools into:
-
-- **Required**: core scanning/recon with no fallback (`nmap`, `tcpdump`, `ip`, `ss`, `ping`,
-  `openssl`, `snmpget`/`snmpwalk`, `traceroute`/`tracepath`, `dig`, `curl`, `iperf3`, `psutil`).
-- **Optional**: gates one specific feature that already degrades gracefully if missing
-  (`ufw`/`nft`/`iptables` for firewall audit, `nmcli`/`iw` for WiFi scan, `dd`/`sysctl`/`uname`/
-  `aa-status`/`getenforce` for bandwidth test and hardening checks).
-
-Anything missing is listed by name, followed by one combined install command:
-
+ 
+`check_deps()` runs automatically at startup and tells you exactly what's missing. These are the
+tools behind it:
+ 
+**Required** (core scanning/recon with no fallback):
+ 
+| Tool | Used for |
+|---|---|
+| `nmap` | Host/port scanning |
+| `tcpdump` | Packet capture (Watch, Top Traffic, Protocol Statistics, Honeypot) |
+| `ip`, `ss` | Interfaces, routes, ports, connections |
+| `ping` | Ping Health, GeoIP Block Test |
+| `openssl` | TLS/cert checks |
+| `snmpget`, `snmpwalk` | SNMP Discover/Walk/Sweep |
+| `traceroute` (or `tracepath`) | Tracert |
+| `dig` | DNS Lookup |
+| `curl` | WAN Bandwidth Test |
+| `iperf3` | LAN Bandwidth Test |
+| `psutil` (Python package) | Interface/connection details |
+ 
+**Optional** (each gates one feature that already degrades gracefully without it):
+ 
+| Tool | Used for |
+|---|---|
+| `ufw`, `nft`, `iptables` | Local Firewall Audit (any one is enough) |
+| `nmcli`, `iw` | WiFi Scan |
+| `dd` | Bandwidth Test (WAN upload) |
+| `sysctl`, `uname`, `aa-status`, `getenforce` | System Hardening |
+ 
+Install everything:
+ 
+```sh
+sudo apt install -y nmap tcpdump iproute2 iputils-ping openssl snmp traceroute dnsutils curl \
+  iperf3 python3-psutil ufw network-manager coreutils procps apparmor-utils
 ```
-sudo apt install -y <missing packages>
-```
-
+ 
 ## Features
 
 ### Scan & Discovery
@@ -111,7 +132,33 @@ authorized to test)*
 | SSH Audit | Review local SSH configuration and algorithms |
 | GeoIP Block Test | Ping servers in different regions, allowed/blocked, latency |
 | System Hardening | Common security configuration weaknesses on this host |
+##
 
+### Screenshots
+
+```
+(Scan Verbose)
+```
+<img width="916" height="786" alt="image" src="https://github.com/user-attachments/assets/bf818c78-b609-40ab-ad3c-527fa75f6a6b" />
+
+```
+(BPF Filter for Scans)
+```
+<img width="633" height="288" alt="image" src="https://github.com/user-attachments/assets/ef0a7230-3194-42ab-9dcf-b976e8196d98" />
+ 
+```
+(Passive - Protocol Statistics)
+```
+<img width="933" height="197" alt="image" src="https://github.com/user-attachments/assets/39ddc572-875b-40d6-9a7c-b7a3f2990883" />
+ 
+```
+(LAN Reconnaissance)
+```
+<img width="622" height="726" alt="image" src="https://github.com/user-attachments/assets/5f1ececb-bf50-41c4-8abb-e202233b8c8e" />
+ 
+
+
+##
 ### Reports
 | | |
 |---|---|
