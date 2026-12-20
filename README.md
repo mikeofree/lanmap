@@ -1,7 +1,7 @@
 # lanmap
 
 A single-file Python CLI for mapping and auditing the local networks a host is on: subnet/device
-discovery, port scanning, passive recon, traffic analysis, and a set of local security checks —
+discovery, port scanning, passive recon, traffic analysis, and a set of local security checks,
 driven by an interactive menu or by flags for scripting.
 
 Only scan networks and hosts you own or have explicit permission to test.
@@ -16,7 +16,7 @@ Only scan networks and hosts you own or have explicit permission to test.
 
 Most other tools (`tcpdump`, `snmpget`/`snmpwalk`, `iperf3`, `dig`, `curl`, etc.) are optional and
 gate individual features rather than the whole script. Run the script once and it tells you
-exactly what's missing and how to install it — see [Dependencies](#dependencies).
+exactly what's missing and how to install it; see [Dependencies](#dependencies).
 
 ## Install
 
@@ -26,7 +26,7 @@ cd lanmap
 chmod +x lanmap.py
 ```
 
-No build step, no virtualenv requirement — it's one file.
+No build step, no virtualenv requirement: it's one file.
 
 ## Usage
 
@@ -46,15 +46,15 @@ sudo ./lanmap.py -s 10.0.0.0/24 --versions --os
 sudo ./lanmap.py --top-traffic eth0 --seconds 60
 ```
 
-Run `./lanmap.py --help` for the full flag list — every menu item has a CLI equivalent.
+Run `./lanmap.py --help` for the full flag list; every menu item has a CLI equivalent.
 
 ## Dependencies
 
 `check_deps()` runs automatically at startup. It separates tools into:
 
-- **Required** — core scanning/recon with no fallback (`nmap`, `tcpdump`, `ip`, `ss`, `ping`,
+- **Required**: core scanning/recon with no fallback (`nmap`, `tcpdump`, `ip`, `ss`, `ping`,
   `openssl`, `snmpget`/`snmpwalk`, `traceroute`/`tracepath`, `dig`, `curl`, `iperf3`, `psutil`).
-- **Optional** — gates one specific feature that already degrades gracefully if missing
+- **Optional**: gates one specific feature that already degrades gracefully if missing
   (`ufw`/`nft`/`iptables` for firewall audit, `nmcli`/`iw` for WiFi scan, `dd`/`sysctl`/`uname`/
   `aa-status`/`getenforce` for bandwidth test and hardening checks).
 
@@ -69,13 +69,13 @@ sudo apt install -y <missing packages>
 ### Scan & Discovery
 | | |
 |---|---|
-| ICMP / Common / Verbose / All Ports / Single Port | Host and port discovery at increasing depth — ping sweep, top ~100 ports, +service versions, full 65535, or a single port/host check |
+| ICMP / Common / Verbose / All Ports / Single Port | Host and port discovery at increasing depth: ping sweep, top ~100 ports, +service versions, full 65535, or a single port/host check |
 | SNMP Discover / Walk / Sweep | Find devices answering on 161/162, walk a device's OIDs, or test a community string across a subnet |
 
 ### Network & Passive Recon
 | | |
 |---|---|
-| LAN Recon | VLAN/DHCP/ARP/mDNS recon — no packets sent |
+| LAN Recon | VLAN/DHCP/ARP/mDNS recon, no packets sent |
 | ARP | This host's ARP cache (device + vendor) |
 | Capture | Save raw packets to a `.pcap` (optional BPF filter) |
 | Watch/Listen | Live scrolling packet feed, notable ports highlighted |
@@ -85,7 +85,7 @@ sudo apt install -y <missing packages>
 | Local Ports | This host's own listening ports + active connections |
 | Multicast/Broadcast | Live counter for storms/noisy traffic |
 | Protocol Statistics | Tally traffic by protocol/port over a capture window (TCP/UDP/ICMP/ARP breakdown) |
-| Connection Monitor | Live view of active connections — LAN/WAN tagged, labeled, ports in use; Docker/VM bridge peers filtered out |
+| Connection Monitor | Live view of active connections, LAN/WAN tagged, labeled, ports in use; Docker/VM bridge peers filtered out |
 | Ping Health | Loss %, min/avg/max/jitter over N pings |
 | Tracert | Traceroute to one host (ICMP/UDP/TCP probe modes) |
 | Gateway/DNS/DHCP | Default gateway sanity check, DNS resolution, DHCP server discovery |
@@ -96,7 +96,7 @@ sudo apt install -y <missing packages>
 | SMTP Check | Banner-grab mail ports 25/465/587, checks STARTTLS |
 
 ### Security
-*(opt-in — some of these send real login/auth attempts; only point them at hosts you own or are
+*(opt-in: some of these send real login/auth attempts; only point them at hosts you own or are
 authorized to test)*
 
 | | |
@@ -106,7 +106,7 @@ authorized to test)*
 | DB Auth | Check if Redis/Mongo/Elasticsearch/Postgres/MySQL answer with no auth |
 | Default Creds | ssh/ftp/http/redis/weblogin default logins |
 | SSH Audit | Review local SSH configuration and algorithms |
-| GeoIP Block Test | Ping servers in different regions — allowed/blocked, latency |
+| GeoIP Block Test | Ping servers in different regions, allowed/blocked, latency |
 | System Hardening | Common security configuration weaknesses on this host |
 
 ### Reports
@@ -137,7 +137,7 @@ lanmap-reports/
   full-report-20261219-150233.txt
 ```
 
-Scans and reports are both JSON/CSV/text — nothing proprietary, safe to diff, grep, or feed into
+Scans and reports are both JSON/CSV/text, nothing proprietary, safe to diff, grep, or feed into
 other tooling.
 
 ## Notes
