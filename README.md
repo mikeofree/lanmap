@@ -21,7 +21,7 @@ exactly what's missing and how to install it — see [Dependencies](#dependencie
 ## Install
 
 ```sh
-git clone <this-repo>
+git clone https://github.com/mikeofree/lanmap.git
 cd lanmap
 chmod +x lanmap.py
 ```
