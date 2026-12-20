@@ -155,7 +155,11 @@ authorized to test)*
 (LAN Reconnaissance)
 ```
 <img width="622" height="726" alt="image" src="https://github.com/user-attachments/assets/5f1ececb-bf50-41c4-8abb-e202233b8c8e" />
- 
+
+```
+(Top Traffic)
+```
+<img width="1303" height="424" alt="image" src="https://github.com/user-attachments/assets/e36961a2-2506-4535-b7fb-605f515f7638" />
 
 
 ##
