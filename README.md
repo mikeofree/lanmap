@@ -6,6 +6,9 @@ driven by an interactive menu or by flags for scripting.
 
 Only scan networks and hosts you own or have explicit permission to test.
 
+<img width="1468" height="1246" alt="image" src="https://github.com/user-attachments/assets/8a82d2ad-68cd-45d1-9003-e2320f6edfbf" />
+
+
 ## Requirements
 
 - Python 3.8+
